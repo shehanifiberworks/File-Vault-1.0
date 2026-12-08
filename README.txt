@@ -1,0 +1,9 @@
+VibeX File Vault v1.0
+====================
+Open index.html in a modern browser. If local file access is not a secure context in your browser, use HTTPS or a local server (python -m http.server 8000, then http://localhost:8000).
+For GitHub Pages, upload index.html to a repository root, enable Pages from the main branch/root and open the HTTPS URL. No backend, dependencies, or external services are needed.
+
+ENCRYPT: Select one file of up to 5 MiB (5,242,880 bytes). Enter and confirm a password of at least 12 characters, or generate a random password and save it. Click Encrypt & download. The output has the .vxenc extension.
+DECRYPT: Select Decrypt, choose the .vxenc file, enter its original password and click Decrypt & download. File bytes are restored, with original filename from encrypted metadata (unsafe characters may be replaced for download safety).
+
+SECURITY: AES-256-GCM with 128-bit authentication tag, PBKDF2-HMAC-SHA-256 (600,000 iterations), 16-byte random salt and 12-byte random IV. The format is custom and versioned: 8 bytes magic/version VXVAULT\x01, 16 salt, 12 IV, then authenticated encrypted payload (4-byte big-endian metadata length, UTF-8 JSON with name and size, original file bytes), including 16-byte tag. Header is authenticated as AAD. Output is larger than the original. Only this file format is supported for decryption. No password recovery. The original file is not deleted or modified. Strong unique passwords and a trusted device/browser are important. No independent security audit has been performed. If hosting publicly, protect your hosting account and retain a trusted local copy of this version for recovery. File names can be visible in the default encrypted download filename; rename the encrypted file if needed. File size is not concealed. No external scripts, analytics or network requests are required. JavaScript memory is not guaranteed to be securely erased by the browser.
